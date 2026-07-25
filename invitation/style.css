@@ -1,0 +1,416 @@
+:root{
+  --navy:#000c49;
+  --blue:#081e8c;
+  --yellow:#fbed02;
+  --gray:#4c4c4c;
+}
+*{box-sizing:border-box;}
+html,body{margin:0;padding:0;}
+body{
+  background:#fff;
+  color:#111;
+  font-family:'Pretendard','Unbounded',sans-serif;
+  -webkit-font-smoothing:antialiased;
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+}
+.invite{
+  width:100%;
+  max-width:440px;
+  min-height:100vh;
+  position:relative;
+  overflow:hidden;
+  background:transparent;
+}
+img{display:block;max-width:100%;}
+.unb{font-family:'Unbounded','Pretendard',sans-serif;}
+
+/* ---------- Hero section & Grid ---------- */
+body {
+  position: relative;
+  width: 100%;
+}
+.grid-bg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 600px;
+  /* #000C49 컬러에 60% 투명도(rgba)의 선을 CSS linear-gradient로 반복해서 그림 */
+  background-image: 
+    linear-gradient(to right, rgba(0, 12, 73, 0.6) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(0, 12, 73, 0.6) 1px, transparent 1px);
+  background-size: 48px 48px;
+  background-position: center top;
+  /* 격자 전체의 불투명도를 조정하여 은은하게 표시 (디자인에 맞춰 조절 가능) */
+  opacity: 0.15;
+  z-index: -1;
+  pointer-events: none;
+  will-change: opacity, transform, filter;
+}
+.hero-section {
+  position: relative;
+  z-index: 1;
+  will-change: opacity, transform, filter;
+}
+
+/* ---------- Header ---------- */
+.header{
+  position:relative;
+  padding:56px 28px 28px;
+  text-align:left;
+  z-index:1;
+}
+.header h1{
+  margin:0 0 14px;
+  font-weight:900;
+  font-size:23px;
+  line-height:1.55;
+  color:var(--navy);
+  letter-spacing:-0.3px;
+}
+.header h1 b{font-weight:900;}
+.header p{
+  margin:0;
+  font-weight:500;
+  font-size:11.5px;
+  line-height:1.7;
+  color:var(--blue);
+  letter-spacing:-0.2px;
+}
+
+/* ---------- Hero graphic ---------- */
+.hero-graphic{
+  display:block;
+  width:100%;
+  max-width:100%;
+  padding:0 28px;
+  margin:8px auto 0;
+  position:relative;
+  left:20px; /* 시각적 여백 조절을 위해 우측으로 미세 이동 */
+}
+
+/* ---------- Location / Exhibition / Time ---------- */
+.info-block{
+  padding:20px 28px 8px;
+  position:relative;
+  left:20px; /* 메인이미지 이동축과 맞추기 위해 우측으로 미세 이동 */
+}
+.info-row{margin-bottom:18px;}
+.info-row:last-child{margin-bottom:0;}
+.info-row h3{
+  margin:0 0 6px;
+  font-weight:500;
+  font-size:19px;
+  color:var(--navy);
+  letter-spacing:-0.3px;
+}
+.info-row .val{
+  font-weight:600;
+  font-size:13px;
+  color:var(--gray);
+  line-height:1.7;
+  letter-spacing:-0.2px;
+}
+.info-row.split{display:flex;gap:24px;}
+.info-row.split > div{flex:1;min-width:0;}
+.info-row.split h3.right{text-align:right;}
+.info-row.split .val.right{text-align:right;}
+
+/* ---------- Divider ---------- */
+.divider{width:100%;padding:20px 28px 0;}
+.divider img{width:100%;}
+
+/* ---------- Headline ---------- */
+.headline{
+  margin-top:30px;
+  padding:26px 28px;
+  font-weight:500;
+  font-size:15.5px;
+  line-height:1.85;
+  color:#000;
+  letter-spacing:-0.2px;
+}
+.chip{
+  display:inline-block;
+  background:var(--navy);
+  color:#fff;
+  font-weight:500;
+  font-size:18px;
+  padding:0 5px;
+  line-height:1.2;
+  border-radius:2px;
+  white-space:nowrap;
+  vertical-align:middle;
+}
+.cursor{
+  display:inline-block;
+  width:2px;
+  height:14px;
+  background-color:#fff;
+  vertical-align:middle;
+  animation:blink-animation 1s step-end infinite;
+  margin-top:-2px;
+  margin-left:2px;
+}
+@keyframes blink-animation{
+  from, to { background-color:transparent }
+  50% { background-color:#fff }
+}
+
+/* ---------- Cards (Welcome / Guide / Introduction) ---------- */
+.card{
+  position:relative;
+  margin:18px 20px 34px;
+  /* Scroll reveal animation base state */
+  opacity:0;
+  transform:translateY(60px);
+  transition:opacity 0.9s cubic-bezier(0.25, 1, 0.5, 1), transform 0.9s cubic-bezier(0.25, 1, 0.5, 1);
+}
+.card.visible{
+  opacity:1;
+  transform:translateY(0);
+}
+.card--welcome{
+  z-index: 1;
+  margin-top: 60px;
+  transition-delay: 0.25s;
+}
+.card--guide{
+  z-index: 2;
+  margin-top: 60px;
+  transition-delay: 0.45s;
+}
+.card--intro{
+  z-index: 3;
+  margin-top: -65px;
+}
+.card-banner{
+  display:inline-block;
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  color:#fff;
+  font-weight:900;
+  font-size:11px;
+  letter-spacing:-0.2px;
+  height:43px;
+  box-sizing:border-box;
+  padding-top:11px;
+  text-align:center;
+  margin-left:8px;
+  position:relative;
+  z-index:1;
+}
+.card-banner--welcome{
+  background-image:url('img/welcomeBox.png');
+  width:110px;
+}
+.card-banner--guide{
+  background-image:url('img/guideBox.png');
+  width:175px;
+}
+.card-banner--intro{
+  background-image:url('img/introBox.png');
+  width:145px;
+}
+.card-banner span{display:inline-block;}
+.card-body{
+  position:relative;
+  z-index:2;
+  background-image:url('img/welcomeCard.svg');
+  background-repeat:no-repeat;
+  background-size:100% 100%;
+  padding:26px 22px 22px;
+  margin-top:-14px;
+}
+.card--guide .card-body{background-image:url('img/guideCard.svg');}
+.card--intro .card-body{background-image:url('img/introCard.svg');}
+
+.card-body p{
+  margin:0;
+  font-size:14px;
+  line-height:1.9;
+  color:#111;
+  letter-spacing:-0.2px;
+  word-break:keep-all;
+}
+.card-body p + p{margin-top:6px;}
+.card-body b{font-weight:700;}
+
+.guide-map-link{
+  display:block;
+  text-decoration:none;
+}
+.guide-map{
+  width:100%;
+  border-radius:6px;
+  overflow:hidden;
+  margin:6px 0 18px;
+  border:1px solid rgba(0,12,73,0.15);
+  position:relative;
+}
+.guide-map img{
+  width:100%;
+  display:block;
+  transition:transform 0.3s ease;
+}
+.guide-map::after{
+  content:"네이버 지도에서 보기 ↗";
+  position:absolute;
+  bottom:12px;
+  right:12px;
+  background:var(--navy);
+  color:#fff;
+  font-size:11px;
+  font-weight:600;
+  padding:6px 12px;
+  border-radius:4px;
+  box-shadow:0 2px 8px rgba(0,0,0,0.15);
+  transition:background 0.2s, transform 0.2s;
+  z-index:2;
+}
+.guide-map-link:hover .guide-map img{
+  transform:scale(1.03);
+}
+.guide-map-link:hover .guide-map::after{
+  background:var(--blue);
+  transform:translateY(-1px);
+}
+
+.guide-row{
+  display:flex;
+  align-items:flex-start;
+  gap:10px;
+  margin-bottom:12px;
+}
+.guide-row:last-of-type{margin-bottom:0;}
+.guide-dot{
+  flex:none;
+  width:9px;height:9px;
+  background:var(--yellow);
+  margin-top:5px;
+}
+.guide-label{
+  flex:none;
+  font-weight:500;
+  font-size:14px;
+  color:#111;
+  min-width:58px;
+}
+.guide-value{
+  font-weight:400;
+  font-size:13.5px;
+  color:#111;
+  line-height:1.6;
+}
+.guide-sub{
+  margin:6px 0 18px 19px;
+  padding:0;
+  list-style:disc;
+}
+.guide-sub li{
+  font-size:12.5px;
+  color:#222;
+  line-height:1.7;
+  margin-bottom:2px;
+}
+
+/* ---------- Sponsor ---------- */
+.sponsor{
+  margin:180px 20px 40px;
+  padding:0 8px;
+  background:none;
+  color:#111;
+  text-align:left;
+}
+.sponsor h3{
+  margin:0 0 20px;
+  text-align:center;
+}
+.sponsor h3 span{
+  display:inline-block;
+  background:var(--navy);
+  color:#fff;
+  font-weight:700;
+  font-size:17px;
+  padding:4px 8px;
+  letter-spacing:-0.2px;
+}
+.sponsor p{
+  margin:0;
+  font-size:13.5px;
+  line-height:1.7;
+  color:#222;
+  word-break:keep-all;
+}
+.sponsor .link{
+  display:inline-block;
+  background:#435593;
+  color:#fff;
+  text-decoration:none;
+  font-weight:500;
+  font-size:12.5px;
+  padding:3px 8px;
+  margin-top:6px;
+  letter-spacing:-0.2px;
+}
+.sponsor .note{margin-top:16px;}
+
+/* ---------- Footer links ---------- */
+.footer-links{
+  margin:150px auto 30px;
+  width:fit-content;
+  text-align:left;
+}
+.footer-links h4{
+  margin:0 0 24px;
+  font-weight:700;
+  font-size:16px;
+  letter-spacing:-0.2px;
+}
+.footer-links h4 span{
+  display:inline-block;
+  background:var(--navy);
+  color:#fff;
+  padding:4px 8px;
+}
+.footer-links a{
+  display:flex;
+  width:fit-content;
+  margin:0 0 6.5px;
+  align-items:center;
+  justify-content:space-between;
+  background:var(--navy);
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  font-size:14px;
+  padding:6px 8px;
+  letter-spacing:-0.2px;
+  gap:12px;
+}
+.footer-links a:last-child{margin-bottom:0;}
+.footer-links a span.arrow{
+  font-size:14px;
+  font-weight:700;
+}
+
+/* ---------- Footer bar ---------- */
+.footer-bar{
+  width:100%;
+  background:var(--navy);
+  padding:22px 0;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin-top:12px;
+}
+.footer-bar img{height:26px;width:auto;}
+
+.note-inline{
+  font-size:11px;
+  color:#999;
+  text-align:center;
+  padding:14px 20px 30px;
+}
